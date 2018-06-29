@@ -20,12 +20,18 @@ https://www.consul.io/
 ## server：
 
 ./consul agent -bootstrap-expect 2 -server -data-dir /data/consul0 -node=cn1 -bind=192.168.1.202 -config-dir /etc/consul.d -enable-script-checks=true -datacenter=dc1
+
 ./consul agent -server -data-dir /data/consul0 -node=cn2 -bind=192.168.1.201 -config-dir /etc/consul.d -enable-script-checks=true -datacenter=dc1 -join 192.168.1.202
+
 ./consul agent -server -data-dir /data/consul0 -node=cn3 -bind=192.168.1.200 -config-dir /etc/consul.d -enable-script-checks=true -datacenter=dc1 -join 192.168.1.202
+
+### 启动了3个server节点，可以根据自身情况启动单个或者多个
 
 ## client：
 
 consul agent -client 192.168.1.198 -data-dir /data/consul0 -node=cn4 -bind=192.168.1.198 -config-dir /etc/consul.d -enable-script-checks=true -datacenter=dc1 -join 192.168.1.202 -ui-dir=/usr/consul/web_ui
+
+### 启动了1个client节点
 
 ## 参数解释：
 
@@ -50,8 +56,8 @@ consul agent -client 192.168.1.198 -data-dir /data/consul0 -node=cn4 -bind=192.1
 ### -ui-dir：指定ui的目录，下载地址：https://releases.hashicorp.com/consul/0.8.5/consul_0.8.5_web_ui.zip
 
 # 注意：
-通过advertise ## client 才能在## WAN上访问consul，否则只能在## LAN内访问.所以web ui界面需要在## client模式下才能被访问
-所以，一般在spring cloud consul中，### consul的host对应的是client的地址
+通过advertise client才能在WAN上访问consul，否则只能在LAN内访问.所以web ui界面需要在client模式下才能被访问
+所以，一般在spring cloud consul中，consul的host对应的是client的地址
 
 单节点使用，同时又想看web ui的话，可以这样启动：
 
